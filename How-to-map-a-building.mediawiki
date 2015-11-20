@@ -1,0 +1,213 @@
+= The basics =
+
+We are using the Simple Indoor Tagging proposal with some modifications (explained later)
+
+<div style="margin-left:0cm;margin-right:0cm;">Draft specification: http://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging</div>
+
+
+<div style="margin-left:0cm;margin-right:0cm;">Example of indoor tagging: Aachen University</div>
+
+[[images/mapping1.png|center]]
+
+
+= Drawing the building =
+
+
+<div style="margin-left:0cm;margin-right:0cm;">The first steep is to download an area containing our building in JOSM. If not exist, we mustdraw the shell of the building. Then, every room, corridor or facility has to be represented in the model.</div>
+
+
+[[images/mapping11.png|center]]
+
+= Importing the level images =
+
+== Load a level image ==
+
+* We need an image of each level
+* Then we use PicLayer plugin in JOSM to draw everything
+
+[[images/mapping12.png|center]]
+
+
+== Image transformations ==
+
+* Transform the image to match the building in OSM
+[[images/mapping9.png|center]]
+
+* After resizing and rotating we can draw over the image<br/>
+[[images/mapping10.png|center]]
+
+
+= The building tag =
+
+<div style="margin-left:0cm;margin-right:0cm;"></div>
+
+<div style="margin-left:0cm;margin-right:0cm;">'''''building=*'''''</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">'''''min_level=*'''''</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">'''''max_level=*'''''</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">'''''non_existent_levels=*'''''</div>
+
+
+
+{| style="border-spacing:0;margin:auto;width:17cm;"
+|-
+| style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''Example:'''
+
+<poem>
+'''building''':levels=5
+
+'''building'''<nowiki>=university</nowiki>
+
+'''max_level'''<nowiki>=3</nowiki>
+
+'''min_level'''<nowiki>=-1</nowiki>
+
+'''name'''<nowiki>=Lehrstuhl für Prozessleittechnik</nowiki>
+
+'''ref''':RWTH=1381
+
+'''roof''':shape=flat
+
+'''university'''<nowiki>=institute</nowiki>
+
+'''website'''<nowiki>=http://www.plt.rwth-aachen.de/</nowiki>
+
+'''wheelchair:description:de'''<nowiki>=Rollstuhlgerechte Toilette im Keller vorhanden</nowiki>
+
+'''wheelchair:description:en'''<nowiki>=toilet in the basement</nowiki>
+
+'''wheelchair'''<nowiki>=yes</nowiki>
+</poem>
+| align=center style="border:0.05pt solid #000000;padding:0.097cm;" | [[images/mapping8.png|middle]]
+
+
+|-
+|}
+= Introducing indoor data =
+
+
+
+'''''Indoor elements'''''
+
+<div style="margin-left:0cm;margin-right:0cm;">indoor= [room|corridor|area|wall]</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">name=*</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">level=*</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">ref=*</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">&nbsp;</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">'''''Doors'''''</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">door=[yes|hinged|sliding...]</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">Level=*</div>
+
+
+<div style="margin-left:0cm;margin-right:0cm;">'''Building entrance'''</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">Entrance= [yes|main|...]</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">door=[yes|hinged|sliding...]</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">Level=*</div>
+
+
+<div style="margin-left:0.794cm;margin-right:0cm;"></div>
+
+
+{| style="border-spacing:0;margin:auto;width:17cm;"
+|-
+| style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" |
+<poem>
+'''indoor'''<nowiki>=room</nowiki>
+
+'''level'''<nowiki>=3</nowiki>
+
+'''ref'''<nowiki>=332</nowiki>
+
+</poem>
+
+| align=center style="border:0.05pt solid #000000;padding:0.097cm;" | [[images/mapping4.png|middle]]
+|-
+| style="border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+<poem>
+'''door'''<nowiki>=hinged</nowiki>
+
+'''level'''<nowiki>=3</nowiki>
+</poem>
+
+
+| align=center style="border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | [[images/mapping3.png|middle]]
+|-
+|}
+
+
+= Stairs and elevators =
+
+<div style="margin-left:0cm;margin-right:0cm;">'''''Stairs''''': </div>
+
+<div style="margin-left:0cm;margin-right:0cm;">stairs=*</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">indoor=[room|area]</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">level=*</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">name=*</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">&nbsp;</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">'''''Elevators''''':</div>
+
+<div style="color:#ff3333;margin-left:0cm;margin-right:0cm;">highway='''elevator!!!'''</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">indoor=[room|area]=<span style="color:#ff3333;">elevator</span></div>
+
+<div style="margin-left:0cm;margin-right:0cm;">level=*</div>
+
+<div style="margin-left:0cm;margin-right:0cm;">name=*</div>
+
+
+
+{| style="border-spacing:0;margin:auto;width:17cm;"
+|-
+| style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+<poem>
+highway=elevator
+
+indoor=room
+
+level=-1-3
+</poem>
+
+
+| align=center style="border:0.05pt solid #000000;padding:0.097cm;" | [[images/mapping5.png|middle]]
+|-
+|}
+
+
+= Special keys and values =
+
+* All elements on the same level get a level tag or are optionally member of a level '''relation'''.
+* Optional level-outline ('''indoor=level''')
+* Multi-level features and repeated features<br/>
+
+** level=* Examples: level=1;2, level=-1-5, level=-4--2
+** repeat_on=*
+
+
+
+
+
+<div style="margin-left:0cm;margin-right:0cm;">Our server cannot make use of this point of the proposal yet, it is required to repeat these objects during the mapping task, using one level value for each.</div>
+
+= Data conversion =
+
+
+After finishing the map edition, it is time to upload the data to the indoor server. The OSM file is processed by some batch scripts, the data is converted to GeoJSON and stored in MongoDB
+
+
