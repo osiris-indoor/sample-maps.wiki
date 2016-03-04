@@ -163,9 +163,8 @@ We are using the Simple Indoor Tagging proposal with some modifications (explain
 
 <div style="margin-left:0cm;margin-right:0cm;">'''''Elevators''''':</div>
 
-<div style="color:#ff3333;margin-left:0cm;margin-right:0cm;">highway='''elevator!!!'''</div>
 
-<div style="margin-left:0cm;margin-right:0cm;">indoor=[room|area]=<span style="color:#ff3333;">elevator</span></div>
+<div style="margin-left:0cm;margin-right:0cm;">indoor=<span style="color:#ff3333;">elevator</span></div>
 
 <div style="margin-left:0cm;margin-right:0cm;">level=*</div>
 
