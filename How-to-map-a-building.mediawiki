@@ -13,7 +13,7 @@ We are using the Simple Indoor Tagging proposal with some modifications (explain
 = Drawing the building =
 
 
-<div style="margin-left:0cm;margin-right:0cm;">The first steep is to download an area containing our building in JOSM. If not exist, we mustdraw the shell of the building. Then, every room, corridor or facility has to be represented in the model.</div>
+<div style="margin-left:0cm;margin-right:0cm;">The first step is to download an area containing our building in JOSM. If not exist, we mustdraw the shell of the building. Then, every room, corridor or facility has to be represented in the model.</div>
 
 
 [[images/mapping11.png|center]]
